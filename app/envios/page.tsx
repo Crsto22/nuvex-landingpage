@@ -54,6 +54,7 @@ export default function EnviosPage() {
     <>
       <JsonLd data={faqJsonLd} />
       <PageShell
+        visual="envios"
         breadcrumbs={[
           { name: 'Inicio', href: '/' },
           { name: 'Enlace de Envíos', href: '/envios' },

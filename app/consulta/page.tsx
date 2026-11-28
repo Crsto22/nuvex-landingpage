@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
-import { CalendarBlank } from 'phosphor-react'
+import { CalendarBlank } from '@/lib/icons'
 import Header from '@/components/landing/Header'
 import Footer from '@/components/landing/Footer'
 import FloatingButtons from '@/components/landing/FloatingButtons'

@@ -82,6 +82,7 @@ export default function FacturacionElectronicaPage() {
       <JsonLd data={faqJsonLd} />
       <JsonLd data={serviceJsonLd} />
       <PageShell
+        visual="facturacion"
         breadcrumbs={[
           { name: 'Inicio', href: '/' },
           {

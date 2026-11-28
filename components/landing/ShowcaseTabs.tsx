@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ChartLineUp, Package, Storefront } from 'phosphor-react'
+import { ChartLineUp, Package, Storefront } from '@/lib/icons'
 
 export default function ShowcaseTabs() {
   const [activeTab, setActiveTab] = useState(0)

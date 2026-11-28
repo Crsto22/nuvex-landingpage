@@ -1,6 +1,9 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import Header from '@/components/landing/Header'
+import { pickHeroBackground } from '@/components/landing/hero-background'
+import HeroBackground, { isBlueHero } from '@/components/landing/HeroBackground'
+import HeroVisual from '@/components/landing/HeroVisual'
 import Footer from '@/components/landing/Footer'
 import FloatingButtons from '@/components/landing/FloatingButtons'
 import PricingSection from '@/components/landing/PricingSection'
@@ -80,6 +83,9 @@ const offerJsonLd = {
 }
 
 export default function PreciosPage() {
+  const heroBackground = pickHeroBackground('precios')
+  const isBlue = isBlueHero(heroBackground)
+
   return (
     <>
       <JsonLd data={faqJsonLd} />
@@ -87,45 +93,54 @@ export default function PreciosPage() {
       <main className="w-full bg-white">
         <Header />
 
-        <section className="bg-gradient-to-b from-[#f4f6ff] to-white pt-10 pb-4 md:pt-14">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="rounded-3xl bg-[#101d69] px-5 py-8 sm:px-10 md:py-12">
-              <Breadcrumbs
-                items={[
-                  { name: 'Inicio', href: '/' },
-                  { name: 'Precios y planes', href: '/precios' },
-                ]}
-              />
-              <h1 className="max-w-3xl text-2xl font-extrabold leading-tight text-white sm:text-3xl lg:text-[2.6rem]">
-                Precios y planes{' '}
-                <span className="text-[#fd741a]">simples y transparentes</span>
-              </h1>
-              <p className="mt-4 max-w-2xl text-sm leading-relaxed text-white/80 md:text-base">
-                Un solo sistema con POS, inventario, caja y facturación
-                electrónica SUNAT. Sin costo de instalación, sin contratos
-                forzosos y con 14 días de prueba gratis.
-              </p>
+        <section className="relative overflow-hidden bg-white pt-10 pb-4 md:pt-14">
+          <HeroBackground src={heroBackground} />
 
-              <dl className="mt-6 grid max-w-xl grid-cols-2 gap-4 sm:grid-cols-3">
-                <div>
-                  <dt className="text-xs uppercase tracking-wide text-white/60">
-                    Desde
-                  </dt>
-                  <dd className="text-lg font-bold text-white">S/ 19 /mes</dd>
-                </div>
-                <div>
-                  <dt className="text-xs uppercase tracking-wide text-white/60">
-                    Prueba
-                  </dt>
-                  <dd className="text-lg font-bold text-white">14 días gratis</dd>
-                </div>
-                <div>
-                  <dt className="text-xs uppercase tracking-wide text-white/60">
-                    Ahorro anual
-                  </dt>
-                  <dd className="text-lg font-bold text-white">10 %</dd>
-                </div>
-              </dl>
+          <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <Breadcrumbs
+              items={[
+                { name: 'Inicio', href: '/' },
+                { name: 'Precios y planes', href: '/precios' },
+              ]}
+            />
+
+            <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
+              <div className={`lg:col-span-7 ${isBlue ? 'lg:order-last' : ''}`}>
+                <h1 className="max-w-3xl text-2xl font-extrabold leading-tight text-[#101d69] sm:text-3xl lg:text-[2.6rem]">
+                  Precios y planes{' '}
+                  <span className="text-[#fd741a]">simples y transparentes</span>
+                </h1>
+                <p className="mt-4 max-w-2xl text-sm leading-relaxed text-gray-600 md:text-base">
+                  Un solo sistema con POS, inventario, caja y facturación
+                  electrónica SUNAT. Sin costo de instalación, sin contratos
+                  forzosos y con 14 días de prueba gratis.
+                </p>
+
+                <dl className="mt-6 grid max-w-xl grid-cols-2 gap-4 sm:grid-cols-3">
+                  <div>
+                    <dt className="text-xs uppercase tracking-wide text-[#101d69]/55">
+                      Desde
+                    </dt>
+                    <dd className="text-lg font-bold text-[#101d69]">S/ 19 /mes</dd>
+                  </div>
+                  <div>
+                    <dt className="text-xs uppercase tracking-wide text-[#101d69]/55">
+                      Prueba
+                    </dt>
+                    <dd className="text-lg font-bold text-[#101d69]">14 días gratis</dd>
+                  </div>
+                  <div>
+                    <dt className="text-xs uppercase tracking-wide text-[#101d69]/55">
+                      Ahorro anual
+                    </dt>
+                    <dd className="text-lg font-bold text-[#101d69]">10 %</dd>
+                  </div>
+                </dl>
+              </div>
+
+              <div className={`lg:col-span-5 ${isBlue ? 'lg:order-first' : ''}`}>
+                <HeroVisual variant="precios" />
+              </div>
             </div>
           </div>
         </section>

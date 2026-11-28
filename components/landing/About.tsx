@@ -1,7 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { Target, Lightbulb, Users } from 'phosphor-react'
+import { Target, Lightbulb, Users } from '@/lib/icons'
 
 export default function About() {
   const values = [

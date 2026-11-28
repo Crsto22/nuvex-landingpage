@@ -71,6 +71,7 @@ export default function SistemasAMedidaPage() {
       <JsonLd data={faqJsonLd} />
       <JsonLd data={serviceJsonLd} />
       <PageShell
+        visual="custom"
         breadcrumbs={[
           { name: 'Inicio', href: '/' },
           { name: 'Sistemas a medida', href: '/sistemas-a-medida' },

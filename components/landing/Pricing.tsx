@@ -17,8 +17,8 @@ import {
   Users,
   WhatsappLogo,
   XCircle,
-} from 'phosphor-react'
-import type { Icon } from 'phosphor-react'
+} from '@/lib/icons'
+import type { Icon } from '@/lib/icons'
 import {
   AffiliateCodeResponse,
   PlanCode,

@@ -11,7 +11,7 @@ import {
   CheckCircle,
   PaperPlaneTilt,
   WifiHigh,
-} from 'phosphor-react'
+} from '@/lib/icons'
 
 const points = [
   'Genera el link desde la venta',

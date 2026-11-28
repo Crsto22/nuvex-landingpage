@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react'
 import Image from 'next/image'
 import { motion, AnimatePresence } from 'framer-motion'
 import type { Variants } from 'framer-motion'
-import { ArrowRight } from 'phosphor-react'
+import { ArrowRight } from '@/lib/icons'
 
 export default function Hero() {
   const [productImageIndex, setProductImageIndex] = useState(0)

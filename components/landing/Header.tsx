@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { List, SignIn } from 'phosphor-react'
+import { Menu, SignIn } from '@/lib/icons'
 import { loginUrl, mainNav, registerUrl } from '@/lib/site'
 import {
   Sheet,
@@ -86,7 +86,7 @@ export default function Header({ solid = false }: { solid?: boolean }) {
                   className="lg:hidden flex items-center justify-center w-10 h-10 rounded-full bg-white text-[#101d69] shadow-md border border-gray-100"
                   aria-label="Abrir menú"
                 >
-                  <List size={24} weight="bold" />
+                  <Menu size={24} weight="bold" />
                 </button>
               </SheetTrigger>
               <SheetContent side="right" className="w-[80%] bg-white p-0 sm:max-w-xs">

@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import Image from 'next/image'
 import { motion } from 'framer-motion'
-import { CaretDown } from 'phosphor-react'
+import { CaretDown } from '@/lib/icons'
 import { faqs } from '@/lib/faqs'
 
 export default function FAQ() {

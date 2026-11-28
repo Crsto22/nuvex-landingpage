@@ -9,7 +9,7 @@ import {
   Package,
   ShieldCheck,
   Users,
-} from 'phosphor-react'
+} from '@/lib/icons'
 
 export default function Benefits() {
   const benefits = [

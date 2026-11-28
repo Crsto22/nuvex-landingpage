@@ -77,6 +77,7 @@ export default function SistemaPosPage() {
       <JsonLd data={faqJsonLd} />
       <JsonLd data={softwareJsonLd} />
       <PageShell
+        visual="pos"
         breadcrumbs={[
           { name: 'Inicio', href: '/' },
           { name: 'Sistema POS', href: '/sistema-pos' },

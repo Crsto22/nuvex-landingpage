@@ -7,7 +7,7 @@ import {
   WhatsappLogo,
   InstagramLogo,
   TiktokLogo,
-} from 'phosphor-react'
+} from '@/lib/icons'
 import { company, loginUrl, registerUrl, whatsappUrl } from '@/lib/site'
 
 export default function Footer() {

@@ -1,5 +1,8 @@
 import Link from 'next/link'
 import { ArrowRightIcon, CheckCircleIcon } from './icons'
+import { pickHeroBackground } from './hero-background'
+import HeroBackground, { isBlueHero } from './HeroBackground'
+import HeroVisual, { type HeroVisualVariant } from './HeroVisual'
 import Header from './Header'
 import Footer from './Footer'
 import FloatingButtons from './FloatingButtons'
@@ -17,6 +20,7 @@ type PageShellProps = {
   ctaHref?: string
   ctaNote?: string
   bullets?: string[]
+  visual?: HeroVisualVariant
 }
 
 export default function PageShell({
@@ -29,71 +33,81 @@ export default function PageShell({
   ctaHref = registerUrl,
   ctaNote = 'Sin tarjeta de crédito. Configúralo en minutos.',
   bullets = [],
+  visual = 'facturacion',
 }: PageShellProps) {
   const isExternal = ctaHref.startsWith('http')
+  const heroBackground = pickHeroBackground(title)
+  const isBlue = isBlueHero(heroBackground)
 
   return (
     <main className="w-full bg-white">
       <Header />
 
-      <section className="relative overflow-hidden bg-gradient-to-b from-[#f4f6ff] to-white pt-10 pb-12 md:pt-14 md:pb-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="rounded-3xl bg-[#101d69] px-5 py-8 sm:px-10 md:py-12">
-            <Breadcrumbs items={breadcrumbs} />
+      <section className="relative overflow-hidden bg-white pt-6 pb-12 md:pt-8 md:pb-16">
+        <HeroBackground src={heroBackground} />
 
-            <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
-              <div className="lg:col-span-8">
-                <h1 className="text-2xl font-extrabold leading-tight text-white sm:text-3xl lg:text-[2.6rem]">
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <Breadcrumbs items={breadcrumbs} />
+
+          <div className="mt-2 grid gap-8 lg:grid-cols-12 lg:items-center">
+            <div
+              className={`flex flex-col gap-6 lg:col-span-7 ${
+                isBlue ? 'lg:order-last' : ''
+              }`}
+            >
+              <div>
+                <h1 className="text-2xl font-extrabold leading-tight text-[#101d69] sm:text-3xl lg:text-[2.6rem]">
                   {title}{' '}
                   {highlight ? (
                     <span className="text-[#fd741a]">{highlight}</span>
                   ) : null}
                 </h1>
-                <p className="mt-4 max-w-2xl text-sm leading-relaxed text-white/80 md:text-base">
+                <p className="mt-4 max-w-2xl text-sm leading-relaxed text-gray-600 md:text-base">
                   {lead}
                 </p>
               </div>
 
-              <div className="lg:col-span-4">
-                <div className="rounded-2xl bg-white/10 p-5 backdrop-blur-sm">
-                  {bullets.length > 0 && (
-                    <ul className="mb-5 space-y-2">
-                      {bullets.map((bullet) => (
-                        <li
-                          key={bullet}
-                          className="flex items-start gap-2 text-sm text-white/90"
-                        >
-                          <CheckCircleIcon
-                            size={17}
-                            className="mt-0.5 shrink-0 text-[#fd741a]"
-                          />
-                          {bullet}
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-
-                  {isExternal ? (
-                    <a
-                      href={ctaHref}
-                      className="flex w-full items-center justify-center gap-2 rounded-full bg-[#fd741a] px-6 py-3 text-sm font-semibold text-white shadow-lg transition-all hover:bg-[#e2650f]"
+              {bullets.length > 0 && (
+                <ul className="grid gap-2 sm:grid-cols-2">
+                  {bullets.map((bullet) => (
+                    <li
+                      key={bullet}
+                      className="flex items-start gap-2 text-sm text-[#101d69]/80"
                     >
-                      {ctaLabel}
-                      <ArrowRightIcon size={16} />
-                    </a>
-                  ) : (
-                    <Link
-                      href={ctaHref}
-                      className="flex w-full items-center justify-center gap-2 rounded-full bg-[#fd741a] px-6 py-3 text-sm font-semibold text-white shadow-lg transition-all hover:bg-[#e2650f]"
-                    >
-                      {ctaLabel}
-                      <ArrowRightIcon size={16} />
-                    </Link>
-                  )}
+                      <CheckCircleIcon
+                        size={17}
+                        className="mt-0.5 shrink-0 text-[#fd741a]"
+                      />
+                      {bullet}
+                    </li>
+                  ))}
+                </ul>
+              )}
 
-                  <p className="mt-3 text-center text-xs text-white/70">{ctaNote}</p>
-                </div>
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+                {isExternal ? (
+                  <a
+                    href={ctaHref}
+                    className="inline-flex items-center justify-center gap-2 rounded-full bg-[#fd741a] px-8 py-4 text-sm font-semibold text-white shadow-lg transition-all hover:bg-[#e2650f]"
+                  >
+                    {ctaLabel}
+                    <ArrowRightIcon size={16} />
+                  </a>
+                ) : (
+                  <Link
+                    href={ctaHref}
+                    className="inline-flex items-center justify-center gap-2 rounded-full bg-[#fd741a] px-8 py-4 text-sm font-semibold text-white shadow-lg transition-all hover:bg-[#e2650f]"
+                  >
+                    {ctaLabel}
+                    <ArrowRightIcon size={16} />
+                  </Link>
+                )}
+                <span className="text-xs text-gray-500">{ctaNote}</span>
               </div>
+            </div>
+
+            <div className={`lg:col-span-5 ${isBlue ? 'lg:order-first' : ''}`}>
+              <HeroVisual variant={visual} />
             </div>
           </div>
         </div>

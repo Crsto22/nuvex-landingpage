@@ -1,7 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { Star } from 'phosphor-react'
+import { Star } from '@/lib/icons'
 
 export default function Testimonials() {
   const testimonials = [

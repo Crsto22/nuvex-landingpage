@@ -9,7 +9,7 @@ import {
   ChartLineUp,
   Storefront,
   Globe,
-} from 'phosphor-react'
+} from '@/lib/icons'
 import {
   Dialog,
   DialogTrigger,
